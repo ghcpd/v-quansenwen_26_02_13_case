@@ -1233,6 +1233,9 @@ class DataTable(ScrollView, Generic[CellType], can_focus=True):
             column = self.columns.get(column_key)
             if column is None:
                 continue
+            # Skip if the row has been removed (race condition)
+            if row_key not in self._data:
+                continue
             console = self.app.console
             label_width = measure(console, column.label, 1)
             content_width = column.content_width

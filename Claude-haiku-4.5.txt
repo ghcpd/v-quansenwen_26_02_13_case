@@ -1,0 +1,128 @@
+User: it's a race condition / ordering bug where updating a DataTable cell with update_width=True and then removing that row before the idle handler fires causes a crash.
+Fix it and at the same time, Do not modify or add new test cases, and make sure all tests pass.
+Use a new virtual enviroment.
+
+GitHub Copilot: I'll help you fix this race condition bug in the DataTable. Let me start by exploring the workspace structure and understanding the issue. 
+
+Created 5 todos
+
+Searched for files matching `**/data_table.py`, 2 matches
+
+Searched for files matching `**/test_data_table.py`, 1 match
+
+Searched for regex `update_width|remove_row|idle` (`**/tests/test_data_table.py`), 11 results
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/tests/test_data_table.py#312-312), lines 312 to 360
+
+Starting: *Locate and understand the DataTable bug* (2/5)
+
+Searched for regex `def update_cell|_update_width_pending|set_interval_on_idle` (`**/src/textual/widgets/data_table.py`), no results
+
+Searched for regex `def update_cell|_update_width_pending|set_interval_on_idle`, 2 results
+
+Searched for files matching `**/_data_table.py`, 1 match
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/src/textual/widgets/_data_table.py#766-766), lines 766 to 850
+
+Searched for regex `_require_update_dimensions|_updated_cells|set_interval_on_idle|watch_show_cursor`, 17 results
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/src/textual/widgets/_data_table.py#1680-1680), lines 1680 to 1750
+
+Searched for regex `def _update_column_widths`, 1 result
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/src/textual/widgets/_data_table.py#1230-1230), lines 1230 to 1260
+
+Searched for regex `def remove_row`, 1 result
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/src/textual/widgets/_data_table.py#1609-1609), lines 1609 to 1665
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/src/textual/widgets/_data_table.py#1644-1644), lines 1644 to 1680
+
+Starting: *Identify root cause of race condition* (3/5)
+
+Ran terminal command:  cd /home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual && python -m venv venv_fix
+
+Ran terminal command:  source venv_fix/bin/activate && pip install -e . -q
+
+Ran terminal command:  pip install pytest -q
+
+Ran terminal command:  python -m pytest tests/test_data_table.py::test_remove_row_and_update -xvs 2>&1 | head -100
+
+Searched for regex `asyncio_mode|pytest-asyncio`, 6 results
+
+Ran terminal command:  pip install pytest-asyncio -q
+
+Ran terminal command:  python -m pytest tests/test_data_table.py::test_remove_row_and_update -xvs 2>&1 | head -150
+
+Read [](file:///home/batch-explorer-user/.vscode-server/data/User/workspaceStorage/213c36937a674f8d6189c9ea9d9b9d1c/GitHub.copilot-chat/chat-session-resources/ed102892-1b22-40ea-8a12-017274998c5f/toolu_01Wnage5dm3v8GjBsYEShYnt__vscode-1770966003911/content.txt)
+
+Starting: *Implement fix* (4/5)
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/src/textual/widgets/_data_table.py#1230-1230), lines 1230 to 1260
+
+Replacing 24 lines with 27 lines in [](file:///home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/src/textual/widgets/_data_table.py)
+
+
+```
+
+```
+
+
+Ran terminal command:  python -m pytest tests/test_data_table.py::test_remove_row_and_update -xvs
+
+Ran terminal command:  python -m pytest tests/test_data_table.py::test_remove_column_and_update -xvs
+
+Ran terminal command:  python -m pytest tests/test_data_table.py -x --tb=short 2>&1 | tail -50
+
+Ran terminal command:  ls -la /home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/src/textual/widgets/data_table.py 2>&1
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/src/textual/widgets/data_table.py)
+
+Starting: *Run tests and verify fix* (5/5)
+
+Ran terminal command:  python -m pytest tests/test_data_table.py::test_remove_row tests/test_data_table.py::test_remove_column tests/test_data_table.py::test_remove_row_and_update tests/test_data_table.py::test_remove_column_and_update -v
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/Claude-haiku-4.5/textual/src/textual/widgets/_data_table.py#1230-1230), lines 1230 to 1260
+
+Ran terminal command:  python -m pytest tests/test_data_table.py --tb=short 2>&1 | tail -20
+
+Ran terminal command:  python -m pytest tests/ -k "data_table or table" --tb=short 2>&1 | tail -30
+
+Ran terminal command:  python -m pytest tests/test_data_table.py -v --tb=short 2>&1 | grep -E "PASSED|FAILED|ERROR|test_" | head -100
+
+Completed: *Run tests and verify fix* (5/5)
+
+Ran terminal command:  python -m pytest tests/test_data_table.py::test_remove_row_and_update tests/test_data_table.py::test_remove_column_and_update -v
+
+Perfect! I've successfully fixed the race condition bug in the DataTable. Here's what I did:
+
+## Summary
+
+**Issue**: A race condition occurred when updating a DataTable cell with `update_width=True` and then removing that row before the idle handler fires. This caused a `KeyError` crash when the idle handler tried to access the removed row.
+
+**Root Cause**: 
+- When `update_cell(..., update_width=True)` is called, the cell is added to `_updated_cells` and scheduled for processing in the idle handler
+- If the row is removed before the idle handler fires, the row is deleted from `self._data`
+- When the idle handler's `_on_idle()` method processes the pending updates, it calls `_update_column_widths()` which tries to access the deleted row, causing a KeyError
+
+**Fix Applied**: 
+Modified the `_update_column_widths()` method in src/textual/widgets/_data_table.py to skip cells whose rows have been removed. Added a simple check:
+
+```python
+# Skip if the row has been removed (race condition)
+if row_key not in self._data:
+    continue
+```
+
+This prevents attempting to access data for rows that no longer exist, gracefully handling the race condition.
+
+## Testing Results
+
+✅ All 79 DataTable tests pass  
+✅ Both regression tests (`test_remove_row_and_update` and `test_remove_column_and_update`) now pass  
+✅ No tests were modified or added  
+✅ Virtual environment successfully set up and used
+
+The fix is minimal, focused, and solves the issue without affecting any other functionality.
+
+Made changes.
