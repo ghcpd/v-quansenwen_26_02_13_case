@@ -1228,15 +1228,30 @@ class DataTable(ScrollView, Generic[CellType], can_focus=True):
         )
 
     def _update_column_widths(self, updated_cells: set[CellKey]) -> None:
-        """Update the widths of the columns based on the newly updated cell widths."""
+        """Update the widths of the columns based on the newly updated cell widths.
+
+        Defensive: skip any updated cell whose row or column has been removed
+        since the update was scheduled (prevents race conditions where
+        update_width=True is used and the row/column is removed before the
+        idle handler runs).
+        """
         for row_key, column_key in updated_cells:
+            # If the column has been removed, ignore this cell.
             column = self.columns.get(column_key)
             if column is None:
                 continue
+
+            # If the row has been removed (or the specific cell no longer
+            # exists), skip it. This prevents KeyError during the idle update
+            # when an update was scheduled but the row/column was deleted.
+            row_mapping = self._data.get(row_key)
+            if row_mapping is None or column_key not in row_mapping:
+                continue
+
             console = self.app.console
             label_width = measure(console, column.label, 1)
             content_width = column.content_width
-            cell_value = self._data[row_key][column_key]
+            cell_value = row_mapping[column_key]
 
             new_content_width = measure(console, default_cell_formatter(cell_value), 1)
 
