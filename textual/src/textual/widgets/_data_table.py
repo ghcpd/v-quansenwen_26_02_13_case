@@ -1233,6 +1233,14 @@ class DataTable(ScrollView, Generic[CellType], can_focus=True):
             column = self.columns.get(column_key)
             if column is None:
                 continue
+            
+            # The row or column could have been removed before on_idle was called,
+            # so we need to be defensive here and skip cells that no longer exist.
+            if row_key not in self._data:
+                continue
+            if column_key not in self._data[row_key]:
+                continue
+            
             console = self.app.console
             label_width = measure(console, column.label, 1)
             content_width = column.content_width
