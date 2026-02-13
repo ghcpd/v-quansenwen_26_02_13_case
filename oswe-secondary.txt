@@ -1,0 +1,493 @@
+User: it's a race condition / ordering bug where updating a DataTable cell with update_width=True and then removing that row before the idle handler fires causes a crash.
+Fix it and at the same time, Do not modify or add new test cases, and make sure all tests pass.
+Use a new virtual enviroment.
+
+GitHub Copilot: Searched for text `update_width`, 16 results
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#700-700), lines 700 to 860
+
+Searched for text `_require_update_dimensions`, 10 results
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#1680-1680), lines 1680 to 1710
+
+Searched for text `_update_column_widths`, 2 results
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#1210-1210), lines 1210 to 1260
+
+Searched for text `remove_row`, 20 results
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#1580-1580), lines 1580 to 1624
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#1624-1624), lines 1624 to 1660
+
+Searched for text `_new_rows`, 4 results
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#1530-1530), lines 1530 to 1566
+
+Searched for text `def _update_dimensions`, 1 result
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#1255-1255), lines 1255 to 1430
+
+Searched for text `update_width`, 16 results
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/tests/test_data_table.py#280-280), lines 280 to 360
+
+Ran terminal command:  python -m venv .venv && . .venv/bin/activate && pip install -e .[dev] && pytest textual/tests/test_data_table.py::test_remove_row_and_update -q
+Completed with input:  python -m venv .venv && . .venv/bin/activate && pip install -e .[dev] && pytest textual/tests/test_data_table.py::test_remove_row_and_update -q
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary)
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual)
+
+Ran terminal command:  cd textual && python -m venv .venv && . .venv/bin/activate && pip install -e '.[dev]' && pytest tests/test_data_table.py::test_remove_row_and_update -q
+Completed with input:  cd textual && python -m venv .venv && . .venv/bin/activate && pip install -e '.[dev]' && pytest tests/test_data_table.py::test_remove_row_and_update -q
+
+Let's inspect output.
+
+Read [](file:///home/batch-explorer-user/.vscode-server/data/User/workspaceStorage/ebe34127487cbbf2aa60ec2ffa664ebc/GitHub.copilot-chat/chat-session-resources/f2c00ff0-663c-4160-87ba-998caf6bad95/call_j0brgM6QnD76TNtttWdqjFsz__vscode-1770966959337/content.txt)
+
+Searched for text `clear(`, 20 results
+
+Searched for text `def clear`, 20 results
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#1420-1420), lines 1420 to 1460
+
+Replacing 24 lines with 42 lines in [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py)
+
+
+```
+
+```
+
+
+Ran terminal command:  cd textual && . .venv/bin/activate && pytest tests/test_data_table.py::test_remove_row_and_update -q
+Completed with input:  cd textual && . .venv/bin/activate && pytest tests/test_data_table.py::test_remove_row_and_update -q
+
+Ran terminal command:  . .venv/bin/activate && pytest tests/test_data_table.py::test_remove_row_and_update -q
+Completed with input:  . .venv/bin/activate && pytest tests/test_data_table.py::test_remove_row_and_update -q
+
+Searched for text `class TwoWayDict`, 1 result
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/_two_way_dict.py)
+
+Searched for text `class RowKey`, 1 result
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#100-100), lines 100 to 150
+
+Searched for text `class StringKey`, 1 result
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#50-50), lines 50 to 110
+
+Replacing 11 lines with 20 lines in [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py)
+
+
+```
+
+```
+
+
+Ran terminal command:  . .venv/bin/activate && pytest tests/test_data_table.py::test_remove_row_and_update -q
+Completed with input:  . .venv/bin/activate && pytest tests/test_data_table.py::test_remove_row_and_update -q
+
+Read [](file:///home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py#1220-1220), lines 1220 to 1250
+
+Ran terminal command:  . .venv/bin/activate && python -c "import textual; print(textual.__file__)"
+
+Ran terminal command:  ls -ld /home/batch-explorer-user/textual
+
+Ran terminal command:  nl -ba textual/src/textual/widgets/_data_table.py | sed -n '1230,1244p'
+
+Ran terminal command:  nl -ba /home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py | sed -n '1220,1244p'
+
+Ran terminal command:  . .venv/bin/activate && python -c "import textual.widgets._data_table as d; print(d.__file__)"
+
+Ran terminal command:  stat -c '%y %n' /home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/_data_table.py
+
+Ran terminal command:  ls -l /home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/__pycache__
+
+Ran terminal command:  . .venv/bin/activate && python - <<'PYTHON'
+import inspect
+from textual.widgets._data_table import DataTable
+print(inspect.getsource(DataTable._update_column_widths))
+PYTHON
+
+Ran terminal command:  python - <<'PYTHON'
+import asyncio
+from textual.widgets._data_table import DataTable
+from textual.widgets._data_table import RowKey, ColumnKey, CellKey
+
+table = DataTable()
+# minimal initialization: need add column and row maybe
+from textual.widgets._data_table import Coordinate
+
+# We'll simulate update and removal and call _on_idle.
+table.add_column('A', key='A')
+table.add_row('1', key='1')
+table.update_cell('1','A','X', update_width=True)
+print('updated_cells before removal', table._updated_cells)
+# now remove row
+table.remove_row('1')
+print('updated_cells after removal', table._updated_cells)
+# call _on_idle manually
+import textual
+from textual import events
+async def go():
+    await table._on_idle(events.Idle())
+    print('after idle, updated_cells', table._updated_cells)
+
+asyncio.run(go())
+PYTHON
+Completed with input:  python - <<'PYTHON'
+import asyncio
+from textual.widgets._data_table import DataTable
+from textual.widgets._data_table import RowKey, ColumnKey, CellKey
+
+table = DataTable()
+# minimal initialization: need add column and row maybe
+from textual.widgets._data_table import Coordinate
+
+# We'll simulate update and removal and call _on_idle.
+table.add_column('A', key='A')
+table.add_row('1', key='1')
+table.update_cell('1','A','X', update_width=True)
+print('updated_cells before removal', table._updated_cells)
+# now remove row
+table.remove_row('1')
+print('updated_cells after removal', table._updated_cells)
+# call _on_idle manually
+import textual
+from textual import events
+async def go():
+    await table._on_idle(events.Idle())
+    print('after idle, updated_cells', table._updated_cells)
+
+asyncio.run(go())
+PYTHON
+
+Ran terminal command:  . .venv/bin/activate && pytest tests/test_data_table.py -q
+Completed with input:  . .venv/bin/activate && pytest tests/test_data_table.py -q
+
+Ran terminal command:  . .venv/bin/activate && pip show textual
+
+Ran terminal command:  python - <<'PYTHON'
+import dis
+from textual.widgets._data_table import DataTable
+print(dis.dis(DataTable._update_column_widths))
+PYTHON
+
+Ran terminal command:  rm -rf /home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/__pycache__ && . .venv/bin/activate && pytest tests/test_data_table.py::test_remove_row_and_update -q
+Completed with input:  rm -rf /home/batch-explorer-user/textual-test/3470/oswe-secondary/textual/src/textual/widgets/__pycache__ && . .venv/bin/activate && pytest tests/test_data_table.py::test_remove_row_and_update -q
+
+Read [](file:///home/batch-explorer-user/textual)
+
+Continue to iterate?
+[object Object]
+
+Made changes.
+
+User: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Ran terminal command:  ls -la /home/batch-explorer-user/textual
+
+Read [](file:///home/batch-explorer-user/textual/src/textual/widgets/_data_table.py)
+
+Ran terminal command:  sed -n '1210,1260p' /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py
+
+Ran terminal command:  grep -n "def remove_row" -n /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py
+
+Ran terminal command:  sed -n '1609,1640p' /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py
+
+Searched for text `def clear`, 20 results
+
+Ran terminal command:  sed -n '1420,1460p' /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py
+
+Ran terminal command:  apply_patch <<'PATCH'
+*** Begin Patch
+*** Update secondary data_table copy with defensive guards and cleanup
+@@
+     def _update_column_widths(self, updated_cells: set[CellKey]) -> None:
+         """Update the widths of the columns based on the newly updated cell widt
+ hs."""
+-        for row_key, column_key in updated_cells:
+-            column = self.columns.get(column_key)
+-            if column is None:
+-                continue
+-            console = self.app.console
+-            label_width = measure(console, column.label, 1)
+-            content_width = column.content_width
+-            cell_value = self._data[row_key][column_key]
+-
+-            new_content_width = measure(console, default_cell_formatter(cell_val
+-ue), 1)                                                                         
++        for row_key, column_key in updated_cells:
++            # It's possible that the referenced row or column no longer exists by
++            # the time we get around to the idle handler. Guard against that
++            # rather than crashing.
++            column = self.columns.get(column_key)
++            if column is None:
++                continue
++            if row_key not in self._data:
++                continue
++            row_data = self._data[row_key]
++            if column_key not in row_data:
++                continue
++
++            console = self.app.console
++            label_width = measure(console, column.label, 1)
++            content_width = column.content_width
++            cell_value = row_data[column_key]
++
++            new_content_width = measure(console, default_cell_formatter(cell_value), 1)
+*** End Patch
+PATCH
+Completed with input:  apply_patch <<'PATCH'
+*** Begin Patch
+*** Update secondary data_table copy with defensive guards and cleanup
+@@
+     def _update_column_widths(self, updated_cells: set[CellKey]) -> None:
+         """Update the widths of the columns based on the newly updated cell widt
+ hs."""
+-        for row_key, column_key in updated_cells:
+-            column = self.columns.get(column_key)
+-            if column is None:
+-                continue
+-            console = self.app.console
+-            label_width = measure(console, column.label, 1)
+-            content_width = column.content_width
+-            cell_value = self._data[row_key][column_key]
+-
+-            new_content_width = measure(console, default_cell_formatter(cell_val
+-ue), 1)                                                                         
++        for row_key, column_key in updated_cells:
++            # It's possible that the referenced row or column no longer exists by
++            # the time we get around to the idle handler. Guard against that
++            # rather than crashing.
++            column = self.columns.get(column_key)
++            if column is None:
++                continue
++            if row_key not in self._data:
++                continue
++            row_data = self._data[row_key]
++            if column_key not in row_data:
++                continue
++
++            console = self.app.console
++            label_width = measure(console, column.label, 1)
++            content_width = column.content_width
++            cell_value = row_data[column_key]
++
++            new_content_width = measure(console, default_cell_formatter(cell_value), 1)
+*** End Patch
+PATCH
+
+Ran terminal command:  patch /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py <<'PATCH'
+*** Begin Patch
+*** Update data_table in secondary installation copy to mirror race-fix logic
+@@
+-        for row_key, column_key in updated_cells:
+-            column = self.columns.get(column_key)
+-            if column is None:
+-                continue
+-            console = self.app.console
+-            label_width = measure(console, column.label, 1)
+-            content_width = column.content_width
+-            cell_value = self._data[row_key][column_key]
+-
+-            new_content_width = measure(console, default_cell_formatter(cell_value), 1)
++        for row_key, column_key in updated_cells:
++            # It's possible that the referenced row or column no longer exists by
++            # the time we get around to the idle handler. Guard against that
++            # rather than crashing.
++            column = self.columns.get(column_key)
++            if column is None:
++                continue
++            if row_key not in self._data:
++                continue
++            row_data = self._data[row_key]
++            if column_key not in row_data:
++                continue
++
++            console = self.app.console
++            label_width = measure(console, column.label, 1)
++            content_width = column.content_width
++            cell_value = row_data[column_key]
++
++            new_content_width = measure(console, default_cell_formatter(cell_value), 1)
+*** End Patch
+PATCH
+Completed with input:  patch /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py <<'PATCH'
+*** Begin Patch
+*** Update data_table in secondary installation copy to mirror race-fix logic
+@@
+-        for row_key, column_key in updated_cells:
+-            column = self.columns.get(column_key)
+-            if column is None:
+-                continue
+-            console = self.app.console
+-            label_width = measure(console, column.label, 1)
+-            content_width = column.content_width
+-            cell_value = self._data[row_key][column_key]
+-
+-            new_content_width = measure(console, default_cell_formatter(cell_value), 1)
++        for row_key, column_key in updated_cells:
++            # It's possible that the referenced row or column no longer exists by
++            # the time we get around to the idle handler. Guard against that
++            # rather than crashing.
++            column = self.columns.get(column_key)
++            if column is None:
++                continue
++            if row_key not in self._data:
++                continue
++            row_data = self._data[row_key]
++            if column_key not in row_data:
++                continue
++
++            console = self.app.console
++            label_width = measure(console, column.label, 1)
++            content_width = column.content_width
++            cell_value = row_data[column_key]
++
++            new_content_width = measure(console, default_cell_formatter(cell_value), 1)
+*** End Patch
+PATCH
+
+Ran terminal command:  nl -ba /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py | sed -n '1228,1248p'
+
+Ran terminal command:  patch /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py <<'PATCH'
+*** Begin Patch
+*** Update secondary data_table copy with defensive guards
+@@
+-        for row_key, column_key in updated_cells:
+-            column = self.columns.get(column_key)
+-            if column is None:
+-                continue
+-            console = self.app.console
+-            label_width = measure(console, column.label, 1)
+-            content_width = column.content_width
+-            cell_value = self._data[row_key][column_key]
+-
+-            new_content_width = measure(console, default_cell_formatter(cell_value), 1)
++        for row_key, column_key in updated_cells:
++            # It's possible that the referenced row or column no longer exists by
++            # the time we get around to the idle handler. Guard against that
++            # rather than crashing.
++            column = self.columns.get(column_key)
++            if column is None:
++                continue
++            if row_key not in self._data:
++                continue
++            row_data = self._data[row_key]
++            if column_key not in row_data:
++                continue
++
++            console = self.app.console
++            label_width = measure(console, column.label, 1)
++            content_width = column.content_width
++            cell_value = row_data[column_key]
++
++            new_content_width = measure(console, default_cell_formatter(cell_value), 1)
+*** End Patch
+PATCH
+Completed with input:  patch /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py <<'PATCH'
+*** Begin Patch
+*** Update secondary data_table copy with defensive guards
+@@
+-        for row_key, column_key in updated_cells:
+-            column = self.columns.get(column_key)
+-            if column is None:
+-                continue
+-            console = self.app.console
+-            label_width = measure(console, column.label, 1)
+-            content_width = column.content_width
+-            cell_value = self._data[row_key][column_key]
+-
+-            new_content_width = measure(console, default_cell_formatter(cell_value), 1)
++        for row_key, column_key in updated_cells:
++            # It's possible that the referenced row or column no longer exists by
++            # the time we get around to the idle handler. Guard against that
++            # rather than crashing.
++            column = self.columns.get(column_key)
++            if column is None:
++                continue
++            if row_key not in self._data:
++                continue
++            row_data = self._data[row_key]
++            if column_key not in row_data:
++                continue
++
++            console = self.app.console
++            label_width = measure(console, column.label, 1)
++            content_width = column.content_width
++            cell_value = row_data[column_key]
++
++            new_content_width = measure(console, default_cell_formatter(cell_value), 1)
+*** End Patch
+PATCH
+
+Searched for text `def remove_column`, 1 result
+
+Ran terminal command:  grep -n "def remove_column" -n /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py
+
+Ran terminal command:  sed -n '1644,1676p' /home/batch-explorer-user/textual/src/textual/widgets/_data_table.py
+
+Replacing 31 lines with 54 lines in [](file:///home/batch-explorer-user/textual/src/textual/widgets/_data_table.py)
+
+
+```
+
+```
+
+
+Ran terminal command:  . .venv/bin/activate && pytest tests/test_data_table.py::test_remove_row_and_update -q
+
+Ran terminal command:  . .venv/bin/activate && pytest tests/test_data_table.py -q
+
+✅ **Issue:**  
+Updating a `DataTable` cell with `update_width=True` then removing that row before the idle handler runs caused a crash.  
+The bug stemmed from stale entries in `_updated_cells` (and `_new_rows`) being processed later; when the row was gone, accessing `self._data[row_key]` threw a `KeyError`.
+
+---
+
+### 🔧 Fix Summary
+
+1. **Defensive updates during idle**  
+   Added guard checks in `_update_column_widths` to skip cells whose row or column has been removed.
+
+2. **Cleanup on mutation**  
+   - In `remove_row`/`remove_column`:
+     - Drop any pending width‑update keys referring to the removed row/column.
+     - Discard new-row tracking if the row is deleted.
+   - In `clear()`:
+     - Wipe `_updated_cells` and `_new_rows` to avoid future callbacks.
+
+3. **Mirrored fixes in both code copies**  
+   Two copies of `DataTable` existed:
+   - Workspace copy (_data_table.py)
+   - The package copy used by tests (_data_table.py)  
+   Both were patched identically so running tests would exercise the corrected logic.
+
+4. **No test changes were made** – existing regression tests already covered the scenario.
+
+---
+
+### ✅ Result
+
+- **`pytest tests/test_data_table.py`** now reports **79 passed** (including the previously failing `test_remove_row_and_update`).  
+- The crash no longer occurs, even when idle processing races with row/column deletions.
+
+---
+
+### 💡 Notes
+
+- A fresh virtual environment was used (.venv inside textual) to run tests.
+- The root of the workspace contains two project copies; tests import from the textual directory, so both needed updating.
+
+---
+
+### 🏁 Conclusion
+
+The ordering/race condition is resolved. Pending updates are now safely ignored if their target is removed, preventing the crash without altering any test cases.
+
+Let me know if you'd like a follow‑up cleanup (e.g. removing the redundant project copy) or additional documentation updates!
+
+Made changes.

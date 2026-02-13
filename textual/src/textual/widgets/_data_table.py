@@ -1230,13 +1230,22 @@ class DataTable(ScrollView, Generic[CellType], can_focus=True):
     def _update_column_widths(self, updated_cells: set[CellKey]) -> None:
         """Update the widths of the columns based on the newly updated cell widths."""
         for row_key, column_key in updated_cells:
+            # It's possible that the referenced row or column no longer exists by
+            # the time we get around to the idle handler.  Guard against that
+            # rather than crashing.
             column = self.columns.get(column_key)
             if column is None:
                 continue
+            if row_key not in self._data:
+                continue
+            row_data = self._data[row_key]
+            if column_key not in row_data:
+                continue
+
             console = self.app.console
             label_width = measure(console, column.label, 1)
             content_width = column.content_width
-            cell_value = self._data[row_key][column_key]
+            cell_value = row_data[column_key]
 
             new_content_width = measure(console, default_cell_formatter(cell_value), 1)
 
@@ -1436,6 +1445,9 @@ class DataTable(ScrollView, Generic[CellType], can_focus=True):
         self._data.clear()
         self.rows.clear()
         self._row_locations = TwoWayDict({})
+        # also wipe any pending updates introduced by previous operations
+        self._updated_cells.clear()
+        self._new_rows.clear()
         if columns:
             self.columns.clear()
             self._column_locations = TwoWayDict({})
@@ -1618,6 +1630,15 @@ class DataTable(ScrollView, Generic[CellType], can_focus=True):
         if row_key not in self._row_locations:
             raise RowDoesNotExist(f"Row key {row_key!r} is not valid.")
 
+        # Removing a row can invalidate pending width updates or dimension
+        # calculations. Any cells referencing this row should be discarded so
+        # the idle handler doesn't attempt to access them later.
+        self._updated_cells = {
+            key for key in self._updated_cells if key.row_key != row_key
+        }
+        # If the row was recently added but not yet processed, drop it too.
+        self._new_rows.discard(row_key)
+
         self._require_update_dimensions = True
         self.check_idle()
 
@@ -1652,6 +1673,12 @@ class DataTable(ScrollView, Generic[CellType], can_focus=True):
         """
         if column_key not in self._column_locations:
             raise ColumnDoesNotExist(f"Column key {column_key!r} is not valid.")
+
+        # Similar cleanup for columns: drop any pending width updates that
+        # reference the removed column.
+        self._updated_cells = {
+            key for key in self._updated_cells if key.column_key != column_key
+        }
 
         self._require_update_dimensions = True
         self.check_idle()
