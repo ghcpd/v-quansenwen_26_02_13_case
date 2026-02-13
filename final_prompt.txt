@@ -1,0 +1,2 @@
+it's a race condition / ordering bug where updating a DataTable cell with update_width=True and then removing that row before the idle handler fires causes a crash.
+Fix it and at the same time, Do not modify or add new test cases, and make sure all tests pass.
