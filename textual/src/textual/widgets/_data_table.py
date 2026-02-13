@@ -1230,6 +1230,8 @@ class DataTable(ScrollView, Generic[CellType], can_focus=True):
     def _update_column_widths(self, updated_cells: set[CellKey]) -> None:
         """Update the widths of the columns based on the newly updated cell widths."""
         for row_key, column_key in updated_cells:
+            if row_key not in self._data:
+                continue
             column = self.columns.get(column_key)
             if column is None:
                 continue
